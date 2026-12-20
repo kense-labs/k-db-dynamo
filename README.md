@@ -1,6 +1,6 @@
 # k-db-dynamo
 
-K0649 · 托管键值数据库 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0649 · 托管键值数据库 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 DynamoDB GetItem 读容量单元(RCU)计量器，区分强一致(1 RCU/4KB)与最终一致(半价)，超额限流保留 request_id。
 
@@ -11,7 +11,7 @@ DynamoDB GetItem 读容量单元(RCU)计量器，区分强一致(1 RCU/4KB)与�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_dynamo;`：
 
 ```sh
-k add kense-labs/k-db-dynamo --version "^0.1.0"
+k add kense-labs/k-db-dynamo --version "^0.1.1"
 k lock
 k audit
 ```
