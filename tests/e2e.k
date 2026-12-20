@@ -13,5 +13,8 @@ fn main() {
     let th = db_dynamo::get_item(t, 12, 1, false);
     assert(!th.ok && th.rc == 2 && th.req_id == 12);
     assert(db_dynamo::dynamo_diagnostic(th.rc) == "ProvisionedThroughputExceededException");
+    // edge coverage
+    let inv = db_dynamo::get_item(t, 0, 1, false);
+    assert(!inv.ok && inv.rc == 1 && db_dynamo::dynamo_diagnostic(inv.rc) == "invalid request or partition key");
     print("E2E OK");
 }
