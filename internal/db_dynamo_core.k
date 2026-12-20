@@ -1,4 +1,4 @@
-namespace core;
+namespace db_dynamo_core;
 
 import std;
 

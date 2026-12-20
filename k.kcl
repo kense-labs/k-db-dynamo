@@ -1,6 +1,6 @@
 package {
     name = "db_dynamo"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0649 K 托管键值数据库 (数据与存储 / 多模型数据)"

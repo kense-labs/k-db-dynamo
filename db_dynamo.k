@@ -1,7 +1,7 @@
 namespace db_dynamo;
 
 import std;
-import .internal.core;
+import .internal.db_dynamo_core;
 
 struct DynamoTable {
     rcu_budget: i64      = 10, // stored in half-RCU units
@@ -38,7 +38,7 @@ fn get_item(tbl: DynamoTable&, req_id: i64, pk: i64, strong: bool) -> ItemReply 
         return ItemReply { ok: false, rc: 1, req_id: req_id, .. };
     }
     let sz = if tbl.present[pk] { tbl.size_kb[pk] } else { 1 };
-    let cost = core::calc_half_rcu(sz, strong);
+    let cost = db_dynamo_core::calc_half_rcu(sz, strong);
     if tbl.rcu_budget < cost {
         return ItemReply { ok: false, rc: 2, req_id: req_id, .. };
     }
