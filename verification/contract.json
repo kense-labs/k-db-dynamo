@@ -1,0 +1,8 @@
+{
+  "scope": "DynamoDB GetItem 读容量单元(RCU)计量器，区分强一致(1 RCU/4KB)与最终一致(半价)，超额限流保留 request_id。",
+  "domain": "强一致 0..1、剩余 RCU 配额 0..4、键存在与条目大小 1..12KB 共 48 组读取。",
+  "mutant": [
+    "    if tbl.rcu_budget < cost {",
+    "    if tbl.rcu_budget <= cost {"
+  ]
+}
