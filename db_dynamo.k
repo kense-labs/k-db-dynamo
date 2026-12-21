@@ -19,13 +19,13 @@ struct ItemReply {
     consumed_half_rcu: i64  = 0,
 }
 
-fn dynamo_diagnostic(rc: i64) -> const u8[:] {
+inline fn dynamo_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid request or partition key"; }
     return "ProvisionedThroughputExceededException";
 }
 
-fn put_item(tbl: DynamoTable&, pk: i64, size_kb: i64, val: i64) -> bool {
+inline fn put_item(tbl: DynamoTable&, pk: i64, size_kb: i64, val: i64) -> bool {
     if pk < 0 || pk >= 16 || size_kb <= 0 || size_kb > 400 { return false; }
     tbl.present[pk] = true;
     tbl.size_kb[pk] = size_kb;
@@ -33,7 +33,7 @@ fn put_item(tbl: DynamoTable&, pk: i64, size_kb: i64, val: i64) -> bool {
     return true;
 }
 
-fn get_item(tbl: DynamoTable&, req_id: i64, pk: i64, strong: bool) -> ItemReply {
+inline fn get_item(tbl: DynamoTable&, req_id: i64, pk: i64, strong: bool) -> ItemReply {
     if req_id <= 0 || pk < 0 || pk >= 16 {
         return ItemReply { ok: false, rc: 1, req_id: req_id, .. };
     }
